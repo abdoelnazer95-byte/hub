@@ -84,6 +84,23 @@
   }
   button.install:active{background:rgba(201,162,39,.12)}
   button.install[hidden]{display:none}
+
+  section.sec{margin-top:26px}
+  button.sechead{
+    width:100%;display:flex;align-items:center;gap:8px;background:transparent;border:0;
+    padding:0 0 10px;margin:0;color:var(--gold);font-size:14px;font-weight:700;
+    font-family:inherit;letter-spacing:.2px;cursor:pointer;text-align:right;
+  }
+  button.sechead .sname{flex:0 0 auto}
+  button.sechead .scount{
+    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--muted);
+    background:var(--card-2);border:1px solid var(--line);border-radius:99px;padding:1px 8px;
+  }
+  button.sechead .sline{flex:1;height:1px;background:var(--line)}
+  button.sechead .chev{flex:0 0 auto;font-size:12px;color:var(--muted);transition:transform .15s ease}
+  section.sec.open button.sechead .chev{transform:rotate(180deg)}
+  section.sec .secbody{display:none}
+  section.sec.open .secbody{display:block}
 </style>
 </head>
 <body>
@@ -96,8 +113,17 @@
     <button id="installBtn" class="install" hidden>ثبّت التطبيق على الشاشة</button>
   </header>
 
-  <section>
-    <h2>البوابات</h2>
+  <section class="sec" data-key="البوابات">
+    <button class="sechead" type="button" aria-expanded="false"><span class="sname">البوابات</span><span class="scount">4</span><span class="sline"></span><span class="chev">▾</span></button>
+    <div class="secbody">
+      <a class="item" href="https://script.google.com/macros/s/AKfycbzTxkSXbQ2LZXKcsiNRjJIgf3cAy4bZR9gDw9x-2Ojl5XcAgy8aksu9kNkle23HIT-I/exec?admin=1" target="_blank" rel="noopener">
+        <span class="go">↗</span>
+        <span class="txt">
+          <span class="name">لوحة الإدارة (خاصة بك)</span>
+          <span class="desc">إنشاء مركز جديد — بتفتح بحسابك إنت بس، مفيش كلمة سر.</span>
+        </span>
+      </a>
+
 
     <a class="item" href="https://abdoelnazer95-byte.github.io/edupro-portal/?v=0438#CTR_002" target="_blank" rel="noopener">
       <span class="go">↗</span>
@@ -122,10 +148,12 @@
         <span class="desc">أول نسخة من بوابة الأكاديمية (CaptainPro) — لسه مفتوحة للمراجعة.</span>
       </span>
     </a>
+  </div>
   </section>
 
-  <section>
-    <h2>نسخ الأوفلاين</h2>
+  <section class="sec" data-key="نسخ الأوفلاين">
+    <button class="sechead" type="button" aria-expanded="false"><span class="sname">نسخ الأوفلاين</span><span class="scount">1</span><span class="sline"></span><span class="chev">▾</span></button>
+    <div class="secbody">
 
     <a class="item" href="trial-v5.html" target="_blank" rel="noopener">
       <span class="go">↗</span>
@@ -134,10 +162,12 @@
         <span class="desc">صفحة واحدة شغالة لوحدها من غير إنترنت — بيانات وهمية، تفتح على طول.</span>
       </span>
     </a>
+  </div>
   </section>
 
-  <section>
-    <h2>الشيتات</h2>
+  <section class="sec" data-key="الشيتات">
+    <button class="sechead" type="button" aria-expanded="false"><span class="sname">الشيتات</span><span class="scount">6</span><span class="sline"></span><span class="chev">▾</span></button>
+    <div class="secbody">
 
     <a class="item" href="https://docs.google.com/spreadsheets/d/1LY_NmWbRVes4n6_k-_uz-xSdOxdOjmEngAryaVBvI-Y/edit" target="_blank" rel="noopener">
       <span class="go">↗</span>
@@ -186,10 +216,12 @@
         <span class="desc">نسخة محفوظة بتاريخ 6 ديسمبر 2026 — للرجوع ليها لو حصل مشكلة.</span>
       </span>
     </a>
+  </div>
   </section>
 
-  <section>
-    <h2>الأكواد والإعداد</h2>
+  <section class="sec" data-key="الأكواد والإعداد">
+    <button class="sechead" type="button" aria-expanded="false"><span class="sname">الأكواد والإعداد</span><span class="scount">4</span><span class="sline"></span><span class="chev">▾</span></button>
+    <div class="secbody">
 
     <a class="item" href="https://script.google.com/home/projects/1zsQRrSb7kLFSnjZ3WRDms6zaM3o4KZ50D0zckiaP3_6_xtMCzyGFaVD2/edit" target="_blank" rel="noopener">
       <span class="go">↗</span>
@@ -222,6 +254,7 @@
         <span class="desc">ملف الصفحة التجريبية — نفس الفكرة بس على نسخة التجربة.</span>
       </span>
     </a>
+  </div>
   </section>
 
   <footer>
@@ -229,6 +262,30 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var KEY = 'edupro_hub_sections_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  var secs = [].slice.call(document.querySelectorAll('section.sec'));
+  secs.forEach(function(sec, idx){
+    var key = sec.getAttribute('data-key') || ('s' + idx);
+    var head = sec.querySelector('button.sechead');
+    var open;
+    if (Object.prototype.hasOwnProperty.call(saved, key)) open = !!saved[key];
+    else open = idx === 0; // البوابات مفتوحة افتراضيًا
+    sec.classList.toggle('open', open);
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (head) head.addEventListener('click', function(){
+      var now = !sec.classList.contains('open');
+      sec.classList.toggle('open', now);
+      head.setAttribute('aria-expanded', now ? 'true' : 'false');
+      saved[key] = now;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   var btn=document.getElementById("installBtn");
