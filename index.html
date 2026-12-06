@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0B0B0C" />
+<title>لوحة الشغل — كل اللينكات</title>
+<style>
+  :root{
+    --bg:#0B0B0C;
+    --card:#15151A;
+    --card-2:#1B1B21;
+    --line:#26262E;
+    --ink:#F5F1E6;
+    --muted:#9A9488;
+    --gold:#C9A227;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Noto Kufi Arabic","Arial",sans-serif;
+    line-height:1.6;
+    padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:720px;margin:0 auto}
+
+  header{margin-bottom:26px}
+  h1{
+    font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:0;
+  }
+  h1 .dot{color:var(--gold)}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .rule{height:3px;width:56px;background:var(--gold);border-radius:99px;margin:14px 0 0}
+
+  section{margin-top:26px}
+  h2{
+    font-size:14px;font-weight:700;color:var(--gold);
+    margin:0 0 10px;letter-spacing:.2px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  a.item{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:15px 16px;
+    margin:0 0 10px;
+    text-decoration:none;color:inherit;
+    min-height:74px;
+    transition:background .15s ease, border-color .15s ease, transform .08s ease;
+  }
+  a.item:active{background:var(--card-2);border-color:#3A3A45;transform:scale(.995)}
+  .txt{flex:1;min-width:0}
+  .name{display:block;font-size:17.5px;font-weight:700;color:var(--ink)}
+  .desc{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+  .go{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(201,162,39,.12);color:var(--gold);
+    font-size:16px;font-weight:700;
+  }
+  .off{opacity:.55}
+
+  footer{
+    margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;text-align:center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>لوحة الشغل<span class="dot">.</span></h1>
+    <p class="sub">كل حاجة بنيتها في مكان واحد — افتح من الموبايل واعملها Bookmark.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section>
+    <h2>البوابات</h2>
+
+    <a class="item" href="https://abdoelnazer95-byte.github.io/edupro-portal/?v=0438#CTR_002" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">بوابة عمر أفندي — الحية</span>
+        <span class="desc">البوابة الحقيقية اللي عمر شغال عليها (الطلاب، الحضور، التقييمات، الفلوس).</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://abdoelnazer95-byte.github.io/edupro-parent-test/?v=0421#TST_001" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">بوابة التجربة</span>
+        <span class="desc">نسخة تجريبية ببيانات وهمية — أي تجربة جديدة بتتعمل هنا الأول.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://abdoelnazer95-byte.github.io/captainpro-portal/" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">بوابة الأكاديمية — نسخة قديمة</span>
+        <span class="desc">أول نسخة من بوابة الأكاديمية (CaptainPro) — لسه مفتوحة للمراجعة.</span>
+      </span>
+    </a>
+  </section>
+
+  <section>
+    <h2>نسخ الأوفلاين</h2>
+
+    <a class="item" href="offline/trial-v5.html" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">النسخة التجريبية أوفلاين (v5)</span>
+        <span class="desc">صفحة واحدة شغالة لوحدها من غير إنترنت — بيانات وهمية، تفتح على طول.</span>
+      </span>
+    </a>
+  </section>
+
+  <section>
+    <h2>الشيتات</h2>
+
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1LY_NmWbRVes4n6_k-_uz-xSdOxdOjmEngAryaVBvI-Y/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">شيت عمر أفندي — البيانات الحقيقية</span>
+        <span class="desc">الطلاب والمواد والمراحل والاشتراكات والحضور والتقييمات والمستحقات.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1eQCdhiYFvP4tFQCIfOCwpqITEClkttEz1JhwXYZiTkI/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">شيت النسخة التجريبية</span>
+        <span class="desc">نفس الشيت بس ببيانات وهمية — للتجارب من غير ما نلمس شيت عمر.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1iUTuNTphJ_5dgPSqXA_uMmjvdtVROQSOJLhYAyXSR80/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">شيت إدارة التراخيص</span>
+        <span class="desc">المراكز المشتركة، الباقات، تواريخ التفعيل والانتهاء، وروابط أولياء الأمور.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1K7dYfUhG2CXmkXacu9ZVXOeBgGAyGDIGcK9tZq6bG1I/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">شيت تراخيص النسخة التجريبية</span>
+        <span class="desc">نسخة التراخيص الخاصة بالتجربة — منفصلة عن الحقيقي.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1Q7DOCuduR8-kgozHHHlVZX_O-9rur5vNDt-iB1EcXtE/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">قالب بيانات مركز</span>
+        <span class="desc">القالب اللي بيتعمل منه شيت أي مركز جديد.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1zqFsX59opvV65RIHlyrpEKn1BpsCzQ77P_fgK-qd2eY/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">آخر نسخة احتياطية لشيت عمر</span>
+        <span class="desc">نسخة محفوظة بتاريخ 6 ديسمبر 2026 — للرجوع ليها لو حصل مشكلة.</span>
+      </span>
+    </a>
+  </section>
+
+  <section>
+    <h2>الأكواد والإعداد</h2>
+
+    <a class="item" href="https://script.google.com/home/projects/1zsQRrSb7kLFSnjZ3WRDms6zaM3o4KZ50D0zckiaP3_6_xtMCzyGFaVD2/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">كود البوابة الحية (Apps Script)</span>
+        <span class="desc">السيرفر اللي بيشغل بوابة عمر — قراءة وكتابة في الشيت.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://script.google.com/home/projects/1UjiV3A71P4GagqJSreEJN-asABO2SUTqX-Q5EidVULUbQUMem6Q5sbdH/edit" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">كود نسخة التجربة (Apps Script)</span>
+        <span class="desc">السيرفر اللي بيشغل النسخة التجريبية — بنجرب فيه قبل الحقيقي.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://github.com/abdoelnazer95-byte/edupro-portal" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">كود صفحة البوابة الحية (GitHub)</span>
+        <span class="desc">ملف الصفحة اللي بتفتح في المتصفح — نسخة محفوظة على GitHub.</span>
+      </span>
+    </a>
+
+    <a class="item" href="https://github.com/abdoelnazer95-byte/edupro-parent-test" target="_blank" rel="noopener">
+      <span class="go">↗</span>
+      <span class="txt">
+        <span class="name">كود صفحة النسخة التجريبية (GitHub)</span>
+        <span class="desc">ملف الصفحة التجريبية — نفس الفكرة بس على نسخة التجربة.</span>
+      </span>
+    </a>
+  </section>
+
+  <footer>
+    آخر تحديث: 6 ديسمبر 2026
+  </footer>
+
+</div>
+</body>
+</html>
